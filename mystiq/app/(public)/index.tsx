@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   heroStack: {
     flexDirection: "column",
-    alignItems: "center",
+    alignItems: "flex-start",
   },
   heroRtl: {
     flexDirection: "row-reverse",
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
   },
   copyStack: {
     maxWidth: "100%",
-    alignItems: "center",
+    alignItems: "flex-start",
   },
   copyRtl: {
     alignItems: "flex-end",
@@ -199,8 +199,13 @@ const styles = StyleSheet.create({
     marginBottom: 28,
   },
   ctaRowNarrow: {
-    flexDirection: "column",
+    flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "center",
+    width: "100%",
+    flexWrap: "wrap",
+    gap: 10,
   },
   ctaRowRtl: {
     flexDirection: "row-reverse",
@@ -252,7 +257,7 @@ const styles = StyleSheet.create({
   },
   secondaryButtonNarrow: {
     marginLeft: 0,
-    marginTop: 12,
+    marginTop: 0,
   },
   secondaryButtonText: {
     color: "#0f172a",
