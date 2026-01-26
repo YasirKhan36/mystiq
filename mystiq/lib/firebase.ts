@@ -7,6 +7,7 @@ type FirebaseConfig = {
   storageBucket?: string;
   messagingSenderId?: string;
   appId?: string;
+  measurementId?: string;
 };
 
 const firebaseConfig: FirebaseConfig = {
@@ -16,9 +17,17 @@ const firebaseConfig: FirebaseConfig = {
   storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-const hasConfig = Object.values(firebaseConfig).every(Boolean);
+const hasConfig = [
+  firebaseConfig.apiKey,
+  firebaseConfig.authDomain,
+  firebaseConfig.projectId,
+  firebaseConfig.storageBucket,
+  firebaseConfig.messagingSenderId,
+  firebaseConfig.appId,
+].every(Boolean);
 
 export const firebaseApp: FirebaseApp | undefined = (() => {
   if (!hasConfig) {

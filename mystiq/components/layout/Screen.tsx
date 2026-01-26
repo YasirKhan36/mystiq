@@ -12,6 +12,7 @@ type ScreenProps = PropsWithChildren<{
   scroll?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
   contentStyle?: StyleProp<ViewStyle>;
+  safeAreaStyle?: StyleProp<ViewStyle>;
 }>;
 
 export function Screen({
@@ -19,18 +20,22 @@ export function Screen({
   scroll = true,
   containerStyle,
   contentStyle,
+  safeAreaStyle,
 }: ScreenProps) {
+  const safeAreaStyles = StyleSheet.flatten([styles.safeArea, safeAreaStyle]);
+  const contentStyles = StyleSheet.flatten([styles.content, contentStyle]);
+
   if (!scroll) {
     return (
-      <SafeAreaView style={[styles.safeArea, containerStyle]}>
-        <View style={[styles.content, contentStyle]}>{children}</View>
+      <SafeAreaView style={safeAreaStyles}>
+        <View style={contentStyles}>{children}</View>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={[styles.safeArea, containerStyle]}>
-      <ScrollView contentContainerStyle={[styles.content, contentStyle]}>
+    <SafeAreaView style={safeAreaStyles}>
+      <ScrollView contentContainerStyle={contentStyles}>
         {children}
       </ScrollView>
     </SafeAreaView>
@@ -40,7 +45,7 @@ export function Screen({
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: "#f8fafc",
   },
   content: {
     flexGrow: 1,
