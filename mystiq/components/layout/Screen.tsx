@@ -46,13 +46,13 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: "#f8fafc",
+    width: "100%",
   },
   content: {
     flexGrow: 1,
     width: "100%",
-    maxWidth: 1100,
     alignSelf: "center",
-    paddingHorizontal: 20,
+    paddingHorizontal: "3%",
     paddingVertical: 24,
   },
 });

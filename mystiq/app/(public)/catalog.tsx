@@ -19,8 +19,9 @@ export default function CatalogPage() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    minHeight: 700,
+    minHeight: "80%",
     backgroundColor: "#f8fafc",
     overflow: "hidden",
+    width: "100%",
   },
 });

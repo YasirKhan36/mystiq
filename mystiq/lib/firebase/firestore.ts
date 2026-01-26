@@ -8,6 +8,7 @@ import { firebaseApp, isFirebaseConfigured } from "../firebase";
 
 export type SubscriberPayload = {
   email: string;
+  phone?: string;
   language: "en" | "ar";
   pageUrl?: string;
 };
@@ -16,6 +17,7 @@ export type ContactSubmissionPayload = {
   category: string;
   name: string;
   email: string;
+  phone?: string;
   subject?: string;
   message: string;
   language: "en" | "ar";

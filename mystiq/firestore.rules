@@ -23,9 +23,11 @@ service cloud.firestore {
         isValidEmail(request.resource.data.email) &&
         isValidLanguage(request.resource.data.language) &&
         request.resource.data.createdAt is timestamp &&
+        optionalString('phone') &&
         optionalString('pageUrl') &&
         request.resource.data.keys().hasOnly([
           'email',
+          'phone',
           'language',
           'pageUrl',
           'createdAt'
@@ -42,12 +44,14 @@ service cloud.firestore {
         isNonEmptyString(request.resource.data.message) &&
         isValidLanguage(request.resource.data.language) &&
         request.resource.data.createdAt is timestamp &&
+        optionalString('phone') &&
         optionalString('subject') &&
         optionalString('pageUrl') &&
         request.resource.data.keys().hasOnly([
           'category',
           'name',
           'email',
+          'phone',
           'subject',
           'message',
           'language',

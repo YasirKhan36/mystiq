@@ -97,7 +97,7 @@ export default function LandingPage() {
                 source={require("../../assets/images/logoWtext.png")}
                 style={[
                   styles.heroImage,
-                  { width: 260, height: 260 },
+                  { width: 300, height: 300 },
                 ]}
                 resizeMode="contain"
               />
@@ -114,27 +114,30 @@ export default function LandingPage() {
 const styles = StyleSheet.create({
   page: {
     width: "100%",
+    flex: 1,
   },
   gradient: {
     borderRadius: 24,
-    padding: 32,
+    padding: "4%",
     borderWidth: 1,
     borderColor: "#e2e8f0",
-    maxWidth: 1100,
     width: "100%",
     alignSelf: "center",
     overflow: "hidden",
+    minHeight: "70%",
   },
   gradientNarrow: {
     borderRadius: 18,
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 24,
+    paddingHorizontal: "5%",
+    paddingTop: "5%",
+    paddingBottom: "6%",
   },
   hero: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    flex: 1,
+    minHeight: "60%",
   },
   heroStack: {
     flexDirection: "column",
@@ -145,7 +148,7 @@ const styles = StyleSheet.create({
   },
   copy: {
     flex: 1,
-    maxWidth: 560,
+    maxWidth: "55%",
   },
   copyStack: {
     maxWidth: "100%",
@@ -169,11 +172,10 @@ const styles = StyleSheet.create({
     fontFamily: "NotoKufiArabic_600SemiBold",
   },
   title: {
-    fontSize: 32,
+    fontSize: 42,
     color: "#0f172a",
     fontFamily: "Inter_700Bold",
-    marginBottom: 10,
-    textAlign: "center",
+    marginBottom: 14,
   },
   titleMobile: {
     fontSize: 26,
@@ -182,11 +184,11 @@ const styles = StyleSheet.create({
     fontFamily: "NotoKufiArabic_700Bold",
   },
   subtitle: {
-    fontSize: 15,
+    fontSize: 17,
     color: "#475569",
-    lineHeight: 22,
+    lineHeight: 26,
     fontFamily: "Inter_400Regular",
-    marginBottom: 14,
+    marginBottom: 24,
   },
   subtitleRtl: {
     fontFamily: "NotoKufiArabic_400Regular",
@@ -194,7 +196,7 @@ const styles = StyleSheet.create({
   ctaRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 20,
+    marginBottom: 28,
   },
   ctaRowNarrow: {
     flexDirection: "column",
@@ -258,7 +260,7 @@ const styles = StyleSheet.create({
     fontFamily: "Inter_600SemiBold",
   },
   emailSection: {
-    maxWidth: 460,
+    maxWidth: "100%",
     width: "100%",
   },
   emailSectionRtl: {
@@ -271,16 +273,16 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 280,
+    minHeight: "50%",
   },
   heroImage: {
     zIndex: 2,
   },
   glow: {
     position: "absolute",
-    width: 200,
-    height: 200,
-    borderRadius: 200,
+    width: 260,
+    height: 260,
+    borderRadius: 260,
     backgroundColor: "rgba(198, 156, 109, 0.18)",
   },
 });

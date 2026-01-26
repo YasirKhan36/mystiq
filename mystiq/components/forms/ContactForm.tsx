@@ -13,6 +13,7 @@ export function ContactForm({ category }: ContactFormProps) {
   const { language, isRTL } = useLanguage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
@@ -42,6 +43,7 @@ export function ContactForm({ category }: ContactFormProps) {
         category,
         name: name.trim(),
         email: email.trim(),
+        phone: phone.trim() || undefined,
         subject: subject.trim() || undefined,
         message: message.trim(),
         language,
@@ -56,6 +58,7 @@ export function ContactForm({ category }: ContactFormProps) {
       );
       setName("");
       setEmail("");
+      setPhone("");
       setSubject("");
       setMessage("");
     } catch {
@@ -89,6 +92,17 @@ export function ContactForm({ category }: ContactFormProps) {
           onChangeText={setEmail}
           keyboardType="email-address"
           autoCapitalize="none"
+          style={[styles.input, isRTL && styles.inputRtl]}
+        />
+      </View>
+      <View style={styles.fieldGroup}>
+        <Text style={[styles.label, isRTL && styles.labelRtl]}>
+          {language === "ar" ? "رقم الهاتف (اختياري)" : "Phone (optional)"}
+        </Text>
+        <TextInput
+          value={phone}
+          onChangeText={setPhone}
+          keyboardType="phone-pad"
           style={[styles.input, isRTL && styles.inputRtl]}
         />
       </View>

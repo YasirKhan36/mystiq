@@ -87,7 +87,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: "3%",
+    width: "100%",
   },
   hamburger: {
     width: 44,
