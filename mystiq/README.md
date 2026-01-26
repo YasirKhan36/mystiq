@@ -10,7 +10,7 @@
 [![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28.svg?logo=firebase&logoColor=black)](https://firebase.google.com/)
 [![License](https://img.shields.io/badge/license-Proprietary-red.svg)](#license)
 
-[Live Site](https://mystiq-site.vercel.app) · [Report Issue](mailto:myasir.khan1@outlook.com) · [Contact](#contact)
+[Live Site](https://mystiq-site.vercel.app) · [Report Issue](mailto:perfume.mystiq@gmail.com) · [Contact](#contact)
 
 </div>
 
@@ -108,7 +108,7 @@ This software is proprietary. The source code is provided for **transparency and
   <tr>
     <td align="center">
       <strong>Muhammad Yasir Khan</strong><br>
-      <a href="mailto:myasir.khan1@outlook.com">myasir.khan1@outlook.com</a>
+      <a href="mailto:perfume.mystiq@gmail.com">perfume.mystiq@gmail.com</a>
     </td>
   </tr>
 </table>
@@ -117,8 +117,8 @@ This software is proprietary. The source code is provided for **transparency and
 
 For licensing inquiries, security disclosures, or business matters:
 
-- **Email:** [myasir.khan1@outlook.com](mailto:myasir.khan1@outlook.com)
-- **Business:** [myasir.khan1@outlook.com](mailto:myasir.khan1@outlook.com)
+- **Email:** [perfume.mystiq@gmail.com](mailto:perfume.mystiq@gmail.com)
+- **Business:** [perfume.mystiq@gmail.com](mailto:perfume.mystiq@gmail.com)
 
 ---
 

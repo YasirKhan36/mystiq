@@ -62,10 +62,10 @@ export default function ContactPage() {
             {language === "ar" ? "راسلنا مباشرة" : "Email us directly"}
           </Text>
           <Pressable
-            onPress={() => Linking.openURL("mailto:contact@mystiq.com")}
+            onPress={() => Linking.openURL("mailto:perfume.mystiq@gmail.com")}
           >
             <Text style={[styles.email, isRTL && styles.directLabelRtl]}>
-              contact@mystiq.com
+              perfume.mystiq@gmail.com
             </Text>
           </Pressable>
         </View>
