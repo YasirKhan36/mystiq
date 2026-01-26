@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { addSubscriber } from "../../lib/firebase/firestore";
 import { useLanguage } from "../../lib/i18n/LanguageProvider";
 
 export function EmailCapture() {
   const { language, isRTL } = useLanguage();
+  const { width } = useWindowDimensions();
+  const isMobile = width < 480;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
@@ -12,7 +14,7 @@ export function EmailCapture() {
   const [message, setMessage] = useState<string>("");
 
   const placeholder = useMemo(
-    () => (language === "ar" ? "بريدك الإلكتروني" : "Enter your email address"),
+    () => (language === "ar" ? "بريدك الإلكتروني" : "Enter your email"),
     [language]
   );
 
@@ -51,8 +53,8 @@ export function EmailCapture() {
 
   return (
     <View style={[styles.container, isRTL && styles.containerRtl]}>
-      <View style={styles.headerRow}>
-        <View style={styles.iconBadge}>
+      <View style={[styles.headerRow, isMobile && styles.headerRowMobile]}>
+        <View style={[styles.iconBadge, isMobile && styles.iconBadgeMobile]}>
           <Text style={styles.iconText}>✉</Text>
         </View>
         <View style={styles.headerText}>
@@ -63,18 +65,18 @@ export function EmailCapture() {
           </Text>
           <Text style={[styles.caption, isRTL && styles.captionRtl]}>
             {language === "ar"
-              ? "احصل على تحديثات حصرية عند إطلاق عطور جديدة"
-              : "Get exclusive updates on new fragrance launches"}
+              ? "احصل على تحديثات حصرية"
+              : "Get exclusive launch updates"}
           </Text>
         </View>
       </View>
-      <View style={[styles.inputRow, isRTL && styles.inputRowRtl]}>
+      <View style={[styles.inputRow, isRTL && styles.inputRowRtl, isMobile && styles.inputRowMobile]}>
         <TextInput
           value={email}
           onChangeText={setEmail}
           placeholder={placeholder}
           placeholderTextColor="#94a3b8"
-          style={[styles.input, isRTL && styles.inputRtl]}
+          style={[styles.input, isRTL && styles.inputRtl, isMobile && styles.inputMobile]}
           keyboardType="email-address"
           autoCapitalize="none"
         />
@@ -82,6 +84,7 @@ export function EmailCapture() {
           onPress={handleSubmit}
           style={({ pressed }) => [
             styles.button,
+            isMobile && styles.buttonMobile,
             status === "loading" && styles.buttonDisabled,
             pressed && styles.buttonPressed,
           ]}
@@ -131,6 +134,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 16,
   },
+  headerRowMobile: {
+    marginBottom: 14,
+  },
   iconBadge: {
     width: 44,
     height: 44,
@@ -140,14 +146,19 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: 12,
   },
+  iconBadgeMobile: {
+    width: 38,
+    height: 38,
+    marginRight: 10,
+  },
   iconText: {
-    fontSize: 20,
+    fontSize: 18,
   },
   headerText: {
     flex: 1,
   },
   headline: {
-    fontSize: 16,
+    fontSize: 15,
     color: "#0f172a",
     fontFamily: "Inter_700Bold",
     marginBottom: 2,
@@ -157,7 +168,7 @@ const styles = StyleSheet.create({
     fontFamily: "NotoKufiArabic_700Bold",
   },
   caption: {
-    fontSize: 13,
+    fontSize: 12,
     color: "#64748b",
     fontFamily: "Inter_400Regular",
   },
@@ -172,10 +183,17 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: "#e2e8f0",
-    padding: 6,
+    padding: 5,
   },
   inputRowRtl: {
     flexDirection: "row-reverse",
+  },
+  inputRowMobile: {
+    flexDirection: "column",
+    borderRadius: 16,
+    padding: 0,
+    backgroundColor: "transparent",
+    borderWidth: 0,
   },
   input: {
     flex: 1,
@@ -189,16 +207,31 @@ const styles = StyleSheet.create({
     textAlign: "right",
     fontFamily: "NotoKufiArabic_400Regular",
   },
+  inputMobile: {
+    flex: 0,
+    width: "100%",
+    backgroundColor: "#f8fafc",
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+    marginBottom: 10,
+    paddingVertical: 14,
+  },
   button: {
     backgroundColor: "#0f172a",
     borderRadius: 999,
-    paddingHorizontal: 24,
+    paddingHorizontal: 22,
     paddingVertical: 12,
     shadowColor: "#0f172a",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 4,
+  },
+  buttonMobile: {
+    width: "100%",
+    alignItems: "center",
+    paddingVertical: 14,
   },
   buttonPressed: {
     transform: [{ scale: 0.98 }],
