@@ -15,9 +15,10 @@ import { NotesBlock } from "./NotesBlock";
 
 type InfoSheetProps = {
   perfume: Perfume;
+  onExpandChange?: (expanded: boolean) => void;
 };
 
-export function InfoSheet({ perfume }: InfoSheetProps) {
+export function InfoSheet({ perfume, onExpandChange }: InfoSheetProps) {
   const { height } = useWindowDimensions();
   const { language, isRTL } = useLanguage();
   const collapsedHeight = Math.max(220, height * 0.28);
@@ -27,10 +28,11 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const isExpandedRef = useRef(isExpanded);
 
-  // Keep ref in sync with state
+  // Keep ref in sync with state and notify parent
   useEffect(() => {
     isExpandedRef.current = isExpanded;
-  }, [isExpanded]);
+    onExpandChange?.(isExpanded);
+  }, [isExpanded, onExpandChange]);
 
   useEffect(() => {
     const id = heightAnim.addListener(({ value }) => {

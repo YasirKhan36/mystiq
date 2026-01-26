@@ -12,14 +12,14 @@ export function EmailCapture() {
   const [message, setMessage] = useState<string>("");
 
   const placeholder = useMemo(
-    () => (language === "ar" ? "بريدك الإلكتروني" : "Your email"),
+    () => (language === "ar" ? "بريدك الإلكتروني" : "Enter your email address"),
     [language]
   );
 
   const handleSubmit = async () => {
     if (!email.trim()) {
       setStatus("error");
-      setMessage(language === "ar" ? "أدخل بريدك الإلكتروني" : "Enter your email");
+      setMessage(language === "ar" ? "أدخل بريدك الإلكتروني" : "Please enter your email");
       return;
     }
 
@@ -35,8 +35,8 @@ export function EmailCapture() {
       setStatus("success");
       setMessage(
         language === "ar"
-          ? "تم الاشتراك بنجاح. شكرًا لك!"
-          : "Subscribed successfully. Thank you!"
+          ? "✓ تم الاشتراك بنجاح!"
+          : "✓ You're on the list!"
       );
       setEmail("");
     } catch {
@@ -51,11 +51,23 @@ export function EmailCapture() {
 
   return (
     <View style={[styles.container, isRTL && styles.containerRtl]}>
-      <Text style={[styles.caption, isRTL && styles.captionRtl]}>
-        {language === "ar"
-          ? "انضم إلى قائمتنا لتحديثات الإصدارات الجديدة"
-          : "Join our email list for new releases and updates"}
-      </Text>
+      <View style={styles.headerRow}>
+        <View style={styles.iconBadge}>
+          <Text style={styles.iconText}>✉</Text>
+        </View>
+        <View style={styles.headerText}>
+          <Text style={[styles.headline, isRTL && styles.headlineRtl]}>
+            {language === "ar"
+              ? "كن أول من يعلم"
+              : "Be the first to know"}
+          </Text>
+          <Text style={[styles.caption, isRTL && styles.captionRtl]}>
+            {language === "ar"
+              ? "احصل على تحديثات حصرية عند إطلاق عطور جديدة"
+              : "Get exclusive updates on new fragrance launches"}
+          </Text>
+        </View>
+      </View>
       <View style={[styles.inputRow, isRTL && styles.inputRowRtl]}>
         <TextInput
           value={email}
@@ -68,9 +80,10 @@ export function EmailCapture() {
         />
         <Pressable
           onPress={handleSubmit}
-          style={[
+          style={({ pressed }) => [
             styles.button,
             status === "loading" && styles.buttonDisabled,
+            pressed && styles.buttonPressed,
           ]}
           disabled={status === "loading"}
         >
@@ -80,15 +93,17 @@ export function EmailCapture() {
         </Pressable>
       </View>
       {status !== "idle" && message ? (
-        <Text
-          style={[
-            styles.message,
-            status === "success" ? styles.success : styles.error,
-            isRTL && styles.messageRtl,
-          ]}
-        >
-          {message}
-        </Text>
+        <View style={[styles.messageRow, status === "success" && styles.successRow]}>
+          <Text
+            style={[
+              styles.message,
+              status === "success" ? styles.success : styles.error,
+              isRTL && styles.messageRtl,
+            ]}
+          >
+            {message}
+          </Text>
+        </View>
       ) : null}
     </View>
   );
@@ -96,16 +111,55 @@ export function EmailCapture() {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 4,
+    marginTop: 8,
+    backgroundColor: "#ffffff",
+    borderRadius: 20,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+    shadowColor: "#0f172a",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    elevation: 4,
   },
   containerRtl: {
     alignItems: "flex-end",
   },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 16,
+  },
+  iconBadge: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: "#f1f5f9",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+  },
+  iconText: {
+    fontSize: 20,
+  },
+  headerText: {
+    flex: 1,
+  },
+  headline: {
+    fontSize: 16,
+    color: "#0f172a",
+    fontFamily: "Inter_700Bold",
+    marginBottom: 2,
+  },
+  headlineRtl: {
+    textAlign: "right",
+    fontFamily: "NotoKufiArabic_700Bold",
+  },
   caption: {
-    fontSize: 14,
+    fontSize: 13,
     color: "#64748b",
     fontFamily: "Inter_400Regular",
-    marginBottom: 10,
   },
   captionRtl: {
     textAlign: "right",
@@ -114,7 +168,7 @@ const styles = StyleSheet.create({
   inputRow: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#ffffff",
+    backgroundColor: "#f8fafc",
     borderRadius: 999,
     borderWidth: 1,
     borderColor: "#e2e8f0",
@@ -127,8 +181,8 @@ const styles = StyleSheet.create({
     flex: 1,
     color: "#0f172a",
     paddingHorizontal: 16,
-    paddingVertical: 10,
-    fontSize: 14,
+    paddingVertical: 12,
+    fontSize: 15,
     fontFamily: "Inter_400Regular",
   },
   inputRtl: {
@@ -138,27 +192,46 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: "#0f172a",
     borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 10,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    shadowColor: "#0f172a",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  buttonPressed: {
+    transform: [{ scale: 0.98 }],
+    opacity: 0.9,
   },
   buttonDisabled: {
     opacity: 0.6,
   },
   buttonText: {
     color: "#ffffff",
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: "Inter_600SemiBold",
   },
   buttonTextRtl: {
     fontFamily: "NotoKufiArabic_600SemiBold",
   },
+  messageRow: {
+    marginTop: 12,
+    paddingHorizontal: 4,
+  },
+  successRow: {
+    backgroundColor: "#f0fdf4",
+    borderRadius: 8,
+    padding: 10,
+    marginTop: 12,
+  },
   message: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    fontFamily: "Inter_500Medium",
   },
   messageRtl: {
     textAlign: "right",
-    fontFamily: "NotoKufiArabic_400Regular",
+    fontFamily: "NotoKufiArabic_500Medium",
   },
   success: {
     color: "#15803d",

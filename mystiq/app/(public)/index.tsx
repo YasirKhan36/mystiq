@@ -73,19 +73,24 @@ export default function LandingPage() {
               ]}
             >
               <Pressable
-                style={styles.primaryButton}
+                style={({ pressed }) => [
+                  styles.primaryButton,
+                  pressed && styles.primaryButtonPressed,
+                ]}
                 onPress={() => router.push("/(public)/catalog" as any)}
                 accessibilityRole="link"
               >
                 <Text style={[styles.primaryButtonText, isRTL && styles.buttonTextRtl]}>
                   {language === "ar" ? "استكشف الكتالوج" : "Explore Catalog"}
                 </Text>
+                <Text style={styles.buttonArrow}>→</Text>
               </Pressable>
               <Pressable
-                style={[
+                style={({ pressed }) => [
                   styles.secondaryButton,
                   isRTL && styles.secondaryButtonRtl,
                   isMobile && styles.secondaryButtonMobile,
+                  pressed && styles.secondaryButtonPressed,
                 ]}
                 onPress={() => router.push("/(public)/contact" as any)}
                 accessibilityRole="link"
@@ -198,7 +203,7 @@ const styles = StyleSheet.create({
   ctaRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 18,
+    marginBottom: 28,
   },
   ctaRowMobile: {
     flexDirection: "column",
@@ -209,35 +214,56 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     backgroundColor: "#0f172a",
-    paddingVertical: 12,
-    paddingHorizontal: 20,
+    paddingVertical: 16,
+    paddingHorizontal: 28,
     borderRadius: 999,
+    flexDirection: "row",
+    alignItems: "center",
+    shadowColor: "#0f172a",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.25,
+    shadowRadius: 16,
+    elevation: 8,
+  },
+  primaryButtonPressed: {
+    transform: [{ scale: 0.98 }],
+    opacity: 0.9,
   },
   primaryButtonText: {
     color: "#ffffff",
-    fontSize: 14,
+    fontSize: 16,
+    fontFamily: "Inter_600SemiBold",
+  },
+  buttonArrow: {
+    color: "#ffffff",
+    fontSize: 16,
+    marginLeft: 8,
     fontFamily: "Inter_600SemiBold",
   },
   secondaryButton: {
-    borderWidth: 1,
-    borderColor: "#cbd5f5",
-    paddingVertical: 12,
-    paddingHorizontal: 20,
+    borderWidth: 2,
+    borderColor: "#0f172a",
+    paddingVertical: 15,
+    paddingHorizontal: 28,
     borderRadius: 999,
-    marginLeft: 12,
+    marginLeft: 16,
     marginTop: 0,
+    backgroundColor: "transparent",
+  },
+  secondaryButtonPressed: {
+    backgroundColor: "rgba(15, 23, 42, 0.05)",
   },
   secondaryButtonRtl: {
     marginLeft: 0,
-    marginRight: 12,
+    marginRight: 16,
   },
   secondaryButtonMobile: {
     marginLeft: 0,
-    marginTop: 12,
+    marginTop: 14,
   },
   secondaryButtonText: {
     color: "#0f172a",
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: "Inter_600SemiBold",
   },
   emailSection: {
