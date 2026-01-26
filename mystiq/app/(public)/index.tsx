@@ -16,7 +16,7 @@ export default function LandingPage() {
   const { language, isRTL } = useLanguage();
   const { width } = useWindowDimensions();
   const isNarrow = width < 900;
-  const isMobile = width < 600;
+  const isMobile = width < 500;
   const router = useRouter();
 
   return (
@@ -28,7 +28,7 @@ export default function LandingPage() {
       <View style={styles.page}>
         <LinearGradient
           colors={["#f8fafc", "#eef2f7", "#ffffff"]}
-          style={[styles.gradient, isMobile && styles.gradientMobile]}
+          style={[styles.gradient, isNarrow && styles.gradientNarrow]}
         >
           <View
             style={[
@@ -37,25 +37,11 @@ export default function LandingPage() {
               isRTL && !isNarrow && styles.heroRtl,
             ]}
           >
-          {/* On narrow screens, show visual first */}
-          {isNarrow && (
-            <View style={[styles.visual, styles.visualStack]}>
-              <Image
-                source={require("../../assets/images/logoWtext.png")}
-                style={[
-                  styles.heroImage,
-                  { width: isMobile ? 80 : 100, height: isMobile ? 80 : 100 },
-                ]}
-                resizeMode="contain"
-              />
-              <View style={[styles.glow, isMobile && styles.glowMobile]} />
-            </View>
-          )}
           <View style={[styles.copy, isNarrow && styles.copyStack, isRTL && !isNarrow && styles.copyRtl]}>
             <Text style={[styles.eyebrow, isRTL && styles.eyebrowRtl]}>
               {language === "ar" ? "دار عطور فاخرة" : "Premium fragrance house"}
             </Text>
-            <Text style={[styles.title, isRTL && styles.titleRtl]}>
+            <Text style={[styles.title, isRTL && styles.titleRtl, isMobile && styles.titleMobile]}>
               {language === "ar"
                 ? "مستوحى من السحر، صُمم ليبقى"
                 : "Mystiq — crafted to linger"}
@@ -69,7 +55,7 @@ export default function LandingPage() {
               style={[
                 styles.ctaRow,
                 isRTL && styles.ctaRowRtl,
-                isMobile && styles.ctaRowMobile,
+                isNarrow && styles.ctaRowNarrow,
               ]}
             >
               <Pressable
@@ -89,7 +75,7 @@ export default function LandingPage() {
                 style={({ pressed }) => [
                   styles.secondaryButton,
                   isRTL && styles.secondaryButtonRtl,
-                  isMobile && styles.secondaryButtonMobile,
+                  isNarrow && styles.secondaryButtonNarrow,
                   pressed && styles.secondaryButtonPressed,
                 ]}
                 onPress={() => router.push("/(public)/contact" as any)}
@@ -139,11 +125,11 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     overflow: "hidden",
   },
-  gradientMobile: {
+  gradientNarrow: {
     borderRadius: 18,
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 20,
+    paddingHorizontal: 20,
+    paddingTop: 20,
+    paddingBottom: 24,
   },
   hero: {
     flexDirection: "row",
@@ -163,7 +149,6 @@ const styles = StyleSheet.create({
   },
   copyStack: {
     maxWidth: "100%",
-    marginTop: 16,
     alignItems: "center",
   },
   copyRtl: {
@@ -188,6 +173,10 @@ const styles = StyleSheet.create({
     color: "#0f172a",
     fontFamily: "Inter_700Bold",
     marginBottom: 10,
+    textAlign: "center",
+  },
+  titleMobile: {
+    fontSize: 26,
   },
   titleRtl: {
     fontFamily: "NotoKufiArabic_700Bold",
@@ -207,9 +196,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 20,
   },
-  ctaRowMobile: {
+  ctaRowNarrow: {
     flexDirection: "column",
-    alignItems: "stretch",
+    alignItems: "center",
   },
   ctaRowRtl: {
     flexDirection: "row-reverse",
@@ -259,9 +248,9 @@ const styles = StyleSheet.create({
     marginLeft: 0,
     marginRight: 16,
   },
-  secondaryButtonMobile: {
+  secondaryButtonNarrow: {
     marginLeft: 0,
-    marginTop: 10,
+    marginTop: 12,
   },
   secondaryButtonText: {
     color: "#0f172a",
@@ -282,12 +271,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-  },
-  visualStack: {
-    flex: 0,
-    width: "100%",
-    marginBottom: 8,
-    minHeight: 0,
+    minHeight: 280,
   },
   heroImage: {
     zIndex: 2,
@@ -298,10 +282,5 @@ const styles = StyleSheet.create({
     height: 200,
     borderRadius: 200,
     backgroundColor: "rgba(198, 156, 109, 0.18)",
-  },
-  glowMobile: {
-    width: 120,
-    height: 120,
-    borderRadius: 120,
   },
 });
