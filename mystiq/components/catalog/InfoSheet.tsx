@@ -159,6 +159,8 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.12,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: -6 },
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
   },
   handle: {
     width: 44,

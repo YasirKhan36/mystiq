@@ -13,7 +13,7 @@ export function CatalogCarousel() {
   const { width, height } = useWindowDimensions();
   const [index, setIndex] = useState(0);
   const listRef = useRef<FlatList>(null);
-  const dotOffset = Math.max(160, height * 0.28);
+  const dotOffset = Math.max(140, height * 0.22);
 
   useEffect(() => {
     listRef.current?.scrollToOffset({ offset: index * width, animated: false });
@@ -39,28 +39,31 @@ export function CatalogCarousel() {
           setIndex(nextIndex);
         }}
         renderItem={({ item }) => (
-          <View style={{ width, height }}>
+          <View style={[styles.slide, { width, height }]}
+          >
             <ImageBackground
               source={item.image}
               style={styles.background}
               imageStyle={styles.backgroundImage}
-              resizeMode="cover"
+              resizeMode="contain"
             >
               <View style={styles.overlay} />
             </ImageBackground>
           </View>
         )}
       />
-      <View style={[styles.dots, { bottom: dotOffset }]}>
-        {perfumes.map((item, dotIndex) => (
-          <View
-            key={item.id}
-            style={[
-              styles.dot,
-              dotIndex === index ? styles.dotActive : styles.dotInactive,
-            ]}
-          />
-        ))}
+      <View style={[styles.dotsWrapper, { bottom: dotOffset }]}>
+        <View style={styles.dots}>
+          {perfumes.map((item, dotIndex) => (
+            <View
+              key={item.id}
+              style={[
+                styles.dot,
+                dotIndex === index ? styles.dotActive : styles.dotInactive,
+              ]}
+            />
+          ))}
+        </View>
       </View>
       <InfoSheet perfume={perfumes[index]} />
     </View>
@@ -70,6 +73,9 @@ export function CatalogCarousel() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  slide: {
+    backgroundColor: "#f1f5f9",
   },
   background: {
     flex: 1,
@@ -81,15 +87,27 @@ const styles = StyleSheet.create({
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(15, 23, 42, 0.2)",
+    backgroundColor: "rgba(255, 255, 255, 0.05)",
   },
-  dots: {
+  dotsWrapper: {
     position: "absolute",
-    bottom: 220,
     left: 0,
     right: 0,
+    alignItems: "center",
+  },
+  dots: {
     flexDirection: "row",
     justifyContent: "center",
+    backgroundColor: "rgba(255, 255, 255, 0.92)",
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+    shadowColor: "#000",
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
   },
   dot: {
     width: 8,
