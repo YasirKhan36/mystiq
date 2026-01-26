@@ -44,7 +44,7 @@ export default function LandingPage() {
                 source={require("../../assets/images/logoWtext.png")}
                 style={[
                   styles.heroImage,
-                  { width: 180, height: 180 },
+                  { width: 120, height: 120 },
                 ]}
                 resizeMode="contain"
               />
