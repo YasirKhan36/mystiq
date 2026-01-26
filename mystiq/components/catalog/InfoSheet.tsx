@@ -3,6 +3,7 @@ import {
   Animated,
   PanResponder,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -24,6 +25,12 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
   const heightAnim = useRef(new Animated.Value(collapsedHeight)).current;
   const currentHeight = useRef(collapsedHeight);
   const [isExpanded, setIsExpanded] = useState(false);
+  const isExpandedRef = useRef(isExpanded);
+
+  // Keep ref in sync with state
+  useEffect(() => {
+    isExpandedRef.current = isExpanded;
+  }, [isExpanded]);
 
   useEffect(() => {
     const id = heightAnim.addListener(({ value }) => {
@@ -34,15 +41,20 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
     };
   }, [heightAnim]);
 
-  useEffect(() => {
-    const target = isExpanded ? expandedHeight : collapsedHeight;
-    heightAnim.setValue(target);
-    currentHeight.current = target;
-  }, [collapsedHeight, expandedHeight, heightAnim, isExpanded]);
-
+  // Reset when perfume changes
   useEffect(() => {
     setIsExpanded(false);
-  }, [perfume.id]);
+    heightAnim.setValue(collapsedHeight);
+    currentHeight.current = collapsedHeight;
+  }, [perfume.id, collapsedHeight, heightAnim]);
+
+  // Handle dimension changes - intentionally not including isExpanded to avoid loops
+  useEffect(() => {
+    const target = isExpandedRef.current ? expandedHeight : collapsedHeight;
+    heightAnim.setValue(target);
+    currentHeight.current = target;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [collapsedHeight, expandedHeight]);
 
   const panResponder = useMemo(
     () =>
@@ -54,7 +66,8 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
           heightAnim.stopAnimation();
         },
         onPanResponderMove: (_, gesture) => {
-          const nextHeight = isExpanded
+          const wasExpanded = isExpandedRef.current;
+          const nextHeight = wasExpanded
             ? expandedHeight - gesture.dy
             : collapsedHeight - gesture.dy;
           const clamped = Math.min(
@@ -63,7 +76,7 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
           );
           heightAnim.setValue(clamped);
         },
-        onPanResponderRelease: (_, gesture) => {
+        onPanResponderRelease: () => {
           const shouldExpand =
             currentHeight.current > (collapsedHeight + expandedHeight) / 2;
 
@@ -78,7 +91,7 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
           });
         },
       }),
-    [collapsedHeight, expandedHeight, heightAnim, isExpanded]
+    [collapsedHeight, expandedHeight, heightAnim]
   );
 
   const toggleSheet = () => {
@@ -106,11 +119,14 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
         <Text style={[styles.title, isRTL && styles.titleRtl]}>{title}</Text>
         <Text style={[styles.tagline, isRTL && styles.taglineRtl]}>{tagline}</Text>
       </Pressable>
-      <View
+      <ScrollView
         style={[
           styles.expandedContent,
           !isExpanded && styles.expandedContentCollapsed,
         ]}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        scrollEnabled={isExpanded}
         pointerEvents={isExpanded ? "auto" : "none"}
       >
         <Text style={[styles.description, isRTL && styles.descriptionRtl]}>
@@ -143,7 +159,7 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
             </Text>
           </View>
         </View>
-      </View>
+      </ScrollView>
     </Animated.View>
   );
 }
@@ -199,11 +215,15 @@ const styles = StyleSheet.create({
   },
   expandedContent: {
     marginTop: 16,
+    flex: 1,
   },
   expandedContentCollapsed: {
     height: 0,
     opacity: 0,
     overflow: "hidden",
+  },
+  scrollContent: {
+    paddingBottom: 24,
   },
   description: {
     fontSize: 14,

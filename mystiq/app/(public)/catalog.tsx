@@ -21,5 +21,6 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 700,
     backgroundColor: "#f8fafc",
+    overflow: "hidden",
   },
 });
