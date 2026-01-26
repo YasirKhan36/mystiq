@@ -19,7 +19,7 @@ type InfoSheetProps = {
 export function InfoSheet({ perfume }: InfoSheetProps) {
   const { height } = useWindowDimensions();
   const { language, isRTL } = useLanguage();
-  const collapsedHeight = Math.max(180, height * 0.22);
+  const collapsedHeight = Math.max(220, height * 0.28);
   const expandedHeight = Math.max(420, height * 0.7);
   const heightAnim = useRef(new Animated.Value(collapsedHeight)).current;
   const currentHeight = useRef(collapsedHeight);
@@ -100,19 +100,12 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
   const sheetStyle = StyleSheet.flatten([styles.sheet, { height: heightAnim }]);
 
   return (
-    <Animated.View style={sheetStyle}>
-      <Pressable
-        onPress={toggleSheet}
-        style={styles.headerPress}
-        {...panResponder.panHandlers}
-      >
+    <Animated.View style={sheetStyle} {...panResponder.panHandlers}>
+      <Pressable onPress={toggleSheet} style={styles.headerPress}>
         <View style={styles.handle} />
         <Text style={[styles.title, isRTL && styles.titleRtl]}>{title}</Text>
         <Text style={[styles.tagline, isRTL && styles.taglineRtl]}>{tagline}</Text>
       </Pressable>
-      <Text style={[styles.swipeHint, isRTL && styles.swipeHintRtl]}>
-        {language === "ar" ? "اسحب للأعلى" : "Swipe up"}
-      </Text>
       <View
         style={[
           styles.expandedContent,
@@ -203,18 +196,6 @@ const styles = StyleSheet.create({
   taglineRtl: {
     textAlign: "right",
     fontFamily: "NotoKufiArabic_400Regular",
-  },
-  swipeHint: {
-    marginTop: 12,
-    fontSize: 12,
-    color: "#94a3b8",
-    textTransform: "uppercase",
-    letterSpacing: 1.2,
-    fontFamily: "Inter_600SemiBold",
-  },
-  swipeHintRtl: {
-    textAlign: "right",
-    fontFamily: "NotoKufiArabic_600SemiBold",
   },
   expandedContent: {
     marginTop: 16,

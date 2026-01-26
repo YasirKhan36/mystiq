@@ -21,6 +21,7 @@ export function TopNav() {
   const { isRTL, language } = useLanguage();
   const { width } = useWindowDimensions();
   const isCompact = width < 900;
+  const midGap = Math.round(width * 0.05);
 
   const normalizeHref = (href: string) => {
     const normalized = href.replace("/(public)", "");
@@ -42,6 +43,7 @@ export function TopNav() {
           resizeMode="contain"
         />
       </View>
+      {!isCompact ? <View style={{ width: midGap }} /> : null}
       <View
         style={[
           styles.links,
@@ -80,7 +82,7 @@ const styles = StyleSheet.create({
   nav: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "flex-start",
     paddingVertical: 12,
     paddingHorizontal: 8,
   },
