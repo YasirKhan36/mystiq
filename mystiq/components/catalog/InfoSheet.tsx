@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Animated,
   PanResponder,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -141,7 +142,9 @@ export function InfoSheet({ perfume, onExpandChange, totalDots, activeIndex, onD
         <View style={styles.handle} />
         {!isExpanded && (
           <Text style={styles.swipeHint}>
-            {language === "ar" ? "اسحب للأعلى" : "Swipe up"}
+            {Platform.OS === "web"
+              ? language === "ar" ? "انقر للتوسيع" : "Click to expand"
+              : language === "ar" ? "اسحب للأعلى" : "Swipe up"}
           </Text>
         )}
         <Text style={[styles.title, isRTL && styles.titleRtl]}>{title}</Text>
