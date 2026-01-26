@@ -1,36 +1,62 @@
-import { Link, usePathname } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { usePathname, useRouter } from "expo-router";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { useLanguage } from "../../lib/i18n/LanguageProvider";
+import { LanguageToggle } from "./LanguageToggle";
 
 type NavItem = {
-  label: string;
+  label_en: string;
+  label_ar: string;
   href: string;
 };
 
 const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label_en: "Home", label_ar: "الرئيسية", href: "/(public)" },
+  { label_en: "Catalog", label_ar: "الكتالوج", href: "/(public)/catalog" },
+  { label_en: "Contact", label_ar: "تواصل", href: "/(public)/contact" },
 ];
 
 export function TopNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { isRTL, language } = useLanguage();
+
+  const normalizeHref = (href: string) => {
+    const normalized = href.replace("/(public)", "");
+    return normalized.length ? normalized : "/";
+  };
 
   return (
-    <View style={styles.nav}>
-      <Text style={styles.brand}>Mystiq</Text>
-      <View style={styles.links}>
+    <View style={[styles.nav, isRTL && styles.navRtl]}>
+      <View style={[styles.brandRow, isRTL && styles.brandRowRtl]}>
+        <Image
+          source={require("../../assets/images/logoWtext.png")}
+          style={[styles.logo, isRTL && styles.logoRtl]}
+          resizeMode="contain"
+        />
+      </View>
+      <View style={[styles.links, isRTL && styles.linksRtl]}>
         {navItems.map((item) => {
-          const active = pathname === item.href;
+          const active = pathname === normalizeHref(item.href);
           return (
-            <Link key={item.href} href={item.href as any} asChild>
-              <Pressable style={styles.linkButton}>
-                <Text style={[styles.linkText, active && styles.linkTextActive]}>
-                  {item.label}
-                </Text>
-              </Pressable>
-            </Link>
+            <Pressable
+              key={String(item.href)}
+              onPress={() => router.push(item.href as any)}
+              accessibilityRole="link"
+              style={[styles.linkButton, isRTL && styles.linkButtonRtl]}
+            >
+              <Text
+                style={[
+                  styles.linkText,
+                  active && styles.linkTextActive,
+                  isRTL && styles.linkTextRtl,
+                ]}
+              >
+                {language === "ar" ? item.label_ar : item.label_en}
+              </Text>
+            </Pressable>
           );
         })}
+        <LanguageToggle />
       </View>
     </View>
   );
@@ -43,26 +69,51 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingVertical: 12,
   },
-  brand: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#0f172a",
+  navRtl: {
+    flexDirection: "row-reverse",
+  },
+  brandRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  brandRowRtl: {
+    flexDirection: "row-reverse",
+  },
+  logo: {
+    width: 180,
+    height: 48,
+    marginRight: 12,
+  },
+  logoRtl: {
+    marginRight: 0,
+    marginLeft: 10,
   },
   links: {
     flexDirection: "row",
     alignItems: "center",
+  },
+  linksRtl: {
+    flexDirection: "row-reverse",
   },
   linkButton: {
     paddingVertical: 6,
     paddingHorizontal: 8,
     marginLeft: 8,
   },
+  linkButtonRtl: {
+    marginLeft: 0,
+    marginRight: 8,
+  },
   linkText: {
     fontSize: 14,
-    color: "#334155",
+    color: "#0f172a",
+    fontFamily: "Inter_400Regular",
+  },
+  linkTextRtl: {
+    fontFamily: "NotoKufiArabic_400Regular",
   },
   linkTextActive: {
     color: "#0f172a",
-    fontWeight: "600",
+    fontFamily: "Inter_600SemiBold",
   },
 });

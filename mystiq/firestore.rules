@@ -1,0 +1,65 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isNonEmptyString(value) {
+      return value is string && value.size() > 0;
+    }
+
+    function isValidEmail(value) {
+      return value is string && value.matches('^.+@.+\\..+$');
+    }
+
+    function isValidLanguage(value) {
+      return value in ['en', 'ar'];
+    }
+
+    function optionalString(field) {
+      return !request.resource.data.keys().hasAny([field]) || request.resource.data[field] is string;
+    }
+
+    match /subscribers/{subscriberId} {
+      allow create: if
+        isValidEmail(request.resource.data.email) &&
+        isValidLanguage(request.resource.data.language) &&
+        request.resource.data.createdAt is timestamp &&
+        optionalString('pageUrl') &&
+        request.resource.data.keys().hasOnly([
+          'email',
+          'language',
+          'pageUrl',
+          'createdAt'
+        ]);
+
+      allow read, update, delete: if false;
+    }
+
+    match /contact_submissions/{submissionId} {
+      allow create: if
+        isNonEmptyString(request.resource.data.category) &&
+        isNonEmptyString(request.resource.data.name) &&
+        isValidEmail(request.resource.data.email) &&
+        isNonEmptyString(request.resource.data.message) &&
+        isValidLanguage(request.resource.data.language) &&
+        request.resource.data.createdAt is timestamp &&
+        optionalString('subject') &&
+        optionalString('pageUrl') &&
+        request.resource.data.keys().hasOnly([
+          'category',
+          'name',
+          'email',
+          'subject',
+          'message',
+          'language',
+          'pageUrl',
+          'createdAt'
+        ]);
+
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
