@@ -2,6 +2,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import {
   Image,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -17,6 +18,7 @@ export default function LandingPage() {
   const { width } = useWindowDimensions();
   const isNarrow = width < 900;
   const isMobile = width < 500;
+  const isMobileWeb = Platform.OS === "web" && width < 500;
   const router = useRouter();
 
   return (
@@ -61,19 +63,21 @@ export default function LandingPage() {
               <Pressable
                 style={({ pressed }) => [
                   styles.primaryButton,
+                  isMobileWeb && styles.primaryButtonMobile,
                   pressed && styles.primaryButtonPressed,
                 ]}
                 onPress={() => router.push("/(public)/catalog" as any)}
                 accessibilityRole="link"
               >
-                <Text style={[styles.primaryButtonText, isRTL && styles.buttonTextRtl]}>
+                <Text style={[styles.primaryButtonText, isMobileWeb && styles.buttonTextMobile, isRTL && styles.buttonTextRtl]}>
                   {language === "ar" ? "استكشف الكتالوج" : "Explore Catalog"}
                 </Text>
-                <Text style={styles.buttonArrow}>→</Text>
+                <Text style={[styles.buttonArrow, isMobileWeb && styles.buttonArrowMobile]}>→</Text>
               </Pressable>
               <Pressable
                 style={({ pressed }) => [
                   styles.secondaryButton,
+                  isMobileWeb && styles.secondaryButtonMobile,
                   isRTL && styles.secondaryButtonRtl,
                   isNarrow && styles.secondaryButtonNarrow,
                   pressed && styles.secondaryButtonPressed,
@@ -81,7 +85,7 @@ export default function LandingPage() {
                 onPress={() => router.push("/(public)/contact" as any)}
                 accessibilityRole="link"
               >
-                <Text style={[styles.secondaryButtonText, isRTL && styles.buttonTextRtl]}>
+                <Text style={[styles.secondaryButtonText, isMobileWeb && styles.buttonTextMobile, isRTL && styles.buttonTextRtl]}>
                   {language === "ar" ? "تواصل معنا" : "Contact Us"}
                 </Text>
               </Pressable>
@@ -204,8 +208,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
     width: "100%",
-    flexWrap: "wrap",
-    gap: 10,
+    flexWrap: "nowrap",
+    gap: 8,
   },
   ctaRowRtl: {
     flexDirection: "row-reverse",
@@ -223,6 +227,10 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 6,
   },
+  primaryButtonMobile: {
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+  },
   primaryButtonPressed: {
     transform: [{ scale: 0.98 }],
     opacity: 0.9,
@@ -232,11 +240,18 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: "Inter_600SemiBold",
   },
+  buttonTextMobile: {
+    fontSize: 13,
+  },
   buttonArrow: {
     color: "#ffffff",
     fontSize: 16,
     marginLeft: 8,
     fontFamily: "Inter_600SemiBold",
+  },
+  buttonArrowMobile: {
+    fontSize: 13,
+    marginLeft: 4,
   },
   secondaryButton: {
     borderWidth: 2,
@@ -247,6 +262,12 @@ const styles = StyleSheet.create({
     marginLeft: 16,
     marginTop: 0,
     backgroundColor: "transparent",
+  },
+  secondaryButtonMobile: {
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderWidth: 1.5,
+    marginLeft: 0,
   },
   secondaryButtonPressed: {
     backgroundColor: "rgba(15, 23, 42, 0.05)",
