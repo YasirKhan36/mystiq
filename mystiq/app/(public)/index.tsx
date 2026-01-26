@@ -44,11 +44,11 @@ export default function LandingPage() {
                 source={require("../../assets/images/logoWtext.png")}
                 style={[
                   styles.heroImage,
-                  { width: 120, height: 120 },
+                  { width: isMobile ? 80 : 100, height: isMobile ? 80 : 100 },
                 ]}
                 resizeMode="contain"
               />
-              <View style={styles.glow} />
+              <View style={[styles.glow, isMobile && styles.glowMobile]} />
             </View>
           )}
           <View style={[styles.copy, isNarrow && styles.copyStack, isRTL && !isNarrow && styles.copyRtl]}>
@@ -146,7 +146,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    minHeight: 520,
   },
   heroStack: {
     flexDirection: "column",
@@ -161,7 +160,7 @@ const styles = StyleSheet.create({
   },
   copyStack: {
     maxWidth: "100%",
-    marginTop: 24,
+    marginTop: 16,
     alignItems: "center",
   },
   copyRtl: {
@@ -268,6 +267,7 @@ const styles = StyleSheet.create({
   },
   emailSection: {
     maxWidth: 460,
+    width: "100%",
   },
   emailSectionRtl: {
     alignSelf: "flex-end",
@@ -279,20 +279,26 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 360,
   },
   visualStack: {
+    flex: 0,
     width: "100%",
-    marginBottom: 16,
+    marginBottom: 12,
+    minHeight: 0,
   },
   heroImage: {
     zIndex: 2,
   },
   glow: {
     position: "absolute",
-    width: 280,
-    height: 280,
-    borderRadius: 280,
+    width: 200,
+    height: 200,
+    borderRadius: 200,
     backgroundColor: "rgba(198, 156, 109, 0.18)",
+  },
+  glowMobile: {
+    width: 120,
+    height: 120,
+    borderRadius: 120,
   },
 });
