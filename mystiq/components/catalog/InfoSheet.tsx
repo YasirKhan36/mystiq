@@ -16,13 +16,16 @@ import { NotesBlock } from "./NotesBlock";
 type InfoSheetProps = {
   perfume: Perfume;
   onExpandChange?: (expanded: boolean) => void;
+  totalDots: number;
+  activeIndex: number;
+  onDotPress: (index: number) => void;
 };
 
-export function InfoSheet({ perfume, onExpandChange }: InfoSheetProps) {
+export function InfoSheet({ perfume, onExpandChange, totalDots, activeIndex, onDotPress }: InfoSheetProps) {
   const { height } = useWindowDimensions();
   const { language, isRTL } = useLanguage();
   const collapsedHeight = Math.max(220, height * 0.28);
-  const expandedHeight = Math.max(420, height * 0.7);
+  const expandedHeight = Math.max(420, height * 0.8);
   const heightAnim = useRef(new Animated.Value(collapsedHeight)).current;
   const currentHeight = useRef(collapsedHeight);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -116,6 +119,24 @@ export function InfoSheet({ perfume, onExpandChange }: InfoSheetProps) {
 
   return (
     <Animated.View style={sheetStyle} {...panResponder.panHandlers}>
+      <View style={styles.dotsContainer}>
+        <View style={styles.dots}>
+          {Array.from({ length: totalDots }).map((_, dotIndex) => (
+            <Pressable
+              key={dotIndex}
+              onPress={() => onDotPress(dotIndex)}
+              hitSlop={8}
+            >
+              <View
+                style={[
+                  styles.dot,
+                  dotIndex === activeIndex ? styles.dotActive : styles.dotInactive,
+                ]}
+              />
+            </Pressable>
+          ))}
+        </View>
+      </View>
       <Pressable onPress={toggleSheet} style={styles.headerPress}>
         <View style={styles.handle} />
         <Text style={[styles.title, isRTL && styles.titleRtl]}>{title}</Text>
@@ -184,6 +205,39 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: -6 },
     borderWidth: 1,
     borderColor: "#e2e8f0",
+  },
+  dotsContainer: {
+    position: "absolute",
+    top: -40,
+    left: 0,
+    right: 0,
+    alignItems: "center",
+  },
+  dots: {
+    flexDirection: "row",
+    justifyContent: "center",
+    backgroundColor: "rgba(255, 255, 255, 0.92)",
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+    shadowColor: "#000",
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 999,
+    marginHorizontal: 4,
+  },
+  dotActive: {
+    backgroundColor: "#0f172a",
+  },
+  dotInactive: {
+    backgroundColor: "rgba(15, 23, 42, 0.3)",
   },
   handle: {
     width: 44,

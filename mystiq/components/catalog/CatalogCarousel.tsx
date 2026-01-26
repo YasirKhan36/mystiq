@@ -5,7 +5,6 @@ import {
   ImageSourcePropType,
   PanResponder,
   Platform,
-  Pressable,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -20,7 +19,6 @@ export function CatalogCarousel() {
   const [index, setIndex] = useState(0);
   const [isSheetExpanded, setIsSheetExpanded] = useState(false);
   const scrollX = useRef(new Animated.Value(0)).current;
-  const dotOffset = Math.max(140, height * 0.22);
   const autoScrollTimer = useRef<NodeJS.Timeout | null>(null);
 
   const goToIndex = useCallback(
@@ -136,27 +134,12 @@ export function CatalogCarousel() {
           </View>
         ))}
       </Animated.View>
-      <View style={[styles.dotsWrapper, { bottom: dotOffset }]}>
-        <View style={styles.dots}>
-          {perfumes.map((item, dotIndex) => (
-            <Pressable
-              key={item.id}
-              onPress={() => handleDotPress(dotIndex)}
-              hitSlop={8}
-            >
-              <View
-                style={[
-                  styles.dot,
-                  dotIndex === index ? styles.dotActive : styles.dotInactive,
-                ]}
-              />
-            </Pressable>
-          ))}
-        </View>
-      </View>
       <InfoSheet
         perfume={perfumes[index]}
         onExpandChange={setIsSheetExpanded}
+        totalDots={perfumes.length}
+        activeIndex={index}
+        onDotPress={handleDotPress}
       />
     </View>
   );
@@ -186,38 +169,5 @@ const styles = StyleSheet.create({
   overlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(255, 255, 255, 0.05)",
-  },
-  dotsWrapper: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    alignItems: "center",
-    zIndex: 10,
-  },
-  dots: {
-    flexDirection: "row",
-    justifyContent: "center",
-    backgroundColor: "rgba(255, 255, 255, 0.92)",
-    borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderWidth: 1,
-    borderColor: "#e2e8f0",
-    shadowColor: "#000",
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 999,
-    marginHorizontal: 4,
-  },
-  dotActive: {
-    backgroundColor: "#0f172a",
-  },
-  dotInactive: {
-    backgroundColor: "rgba(15, 23, 42, 0.3)",
   },
 });
