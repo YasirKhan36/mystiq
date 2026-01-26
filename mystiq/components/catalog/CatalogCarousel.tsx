@@ -4,6 +4,7 @@ import {
   ImageBackground,
   StyleSheet,
   useWindowDimensions,
+  ViewToken,
   View,
 } from "react-native";
 import { perfumes } from "../../data/perfumes";
@@ -13,6 +14,13 @@ export function CatalogCarousel() {
   const { width, height } = useWindowDimensions();
   const [index, setIndex] = useState(0);
   const listRef = useRef<FlatList>(null);
+  const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
+  const onViewableItemsChanged = useRef(
+    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+      const nextIndex = viewableItems[0]?.index ?? 0;
+      setIndex(nextIndex ?? 0);
+    }
+  ).current;
   const dotOffset = Math.max(140, height * 0.22);
 
   useEffect(() => {
@@ -32,19 +40,17 @@ export function CatalogCarousel() {
         decelerationRate="fast"
         extraData={width}
         showsHorizontalScrollIndicator={false}
-        onMomentumScrollEnd={(event) => {
-          const nextIndex = Math.round(
-            event.nativeEvent.contentOffset.x / width
-          );
-          setIndex(nextIndex);
-        }}
+        viewabilityConfig={viewabilityConfig}
+        onViewableItemsChanged={onViewableItemsChanged}
         renderItem={({ item }) => (
-          <View style={[styles.slide, { width, height }]}
-          >
+          <View style={[styles.slide, { width, height }]}>
             <ImageBackground
               source={item.image}
               style={styles.background}
-              imageStyle={styles.backgroundImage}
+              imageStyle={[
+                styles.backgroundImage,
+                { transform: [{ translateY: -height * 0.05 }] },
+              ]}
               resizeMode="contain"
             >
               <View style={styles.overlay} />

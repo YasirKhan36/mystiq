@@ -40,11 +40,16 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
     currentHeight.current = target;
   }, [collapsedHeight, expandedHeight, heightAnim, isExpanded]);
 
+  useEffect(() => {
+    setIsExpanded(false);
+  }, [perfume.id]);
+
   const panResponder = useMemo(
     () =>
       PanResponder.create({
-        onStartShouldSetPanResponder: () => true,
-        onMoveShouldSetPanResponder: (_, gesture) => Math.abs(gesture.dy) > 2,
+        onStartShouldSetPanResponder: () => false,
+        onMoveShouldSetPanResponder: (_, gesture) =>
+          Math.abs(gesture.dy) > 4 && Math.abs(gesture.dy) > Math.abs(gesture.dx),
         onPanResponderGrant: () => {
           heightAnim.stopAnimation();
         },
@@ -95,50 +100,57 @@ export function InfoSheet({ perfume }: InfoSheetProps) {
   const sheetStyle = StyleSheet.flatten([styles.sheet, { height: heightAnim }]);
 
   return (
-    <Animated.View style={sheetStyle} {...panResponder.panHandlers}>
-      <Pressable onPress={toggleSheet} style={styles.headerPress}>
+    <Animated.View style={sheetStyle}>
+      <Pressable
+        onPress={toggleSheet}
+        style={styles.headerPress}
+        {...panResponder.panHandlers}
+      >
         <View style={styles.handle} />
         <Text style={[styles.title, isRTL && styles.titleRtl]}>{title}</Text>
         <Text style={[styles.tagline, isRTL && styles.taglineRtl]}>{tagline}</Text>
       </Pressable>
-      {isExpanded ? (
-        <View style={styles.expandedContent}>
-          <Text style={[styles.description, isRTL && styles.descriptionRtl]}>
-            {description}
-          </Text>
-          <NotesBlock notes={perfume.notes} />
-          <View style={styles.detailRow}>
-            <View style={[styles.detailCard, isRTL ? styles.detailCardRtl : styles.detailCardLtr]}>
-              <Text style={[styles.detailLabel, isRTL && styles.detailLabelRtl]}>
-                {language === "ar" ? "الثبات" : "Longevity"}
-              </Text>
-              <Text style={[styles.detailValue, isRTL && styles.detailValueRtl]}>
-                {language === "ar" ? "طويل" : "Long"}
-              </Text>
-            </View>
-            <View style={[styles.detailCard, isRTL ? styles.detailCardRtl : styles.detailCardLtr]}>
-              <Text style={[styles.detailLabel, isRTL && styles.detailLabelRtl]}>
-                {language === "ar" ? "المزاج" : "Mood"}
-              </Text>
-              <Text style={[styles.detailValue, isRTL && styles.detailValueRtl]}>
-                {language === "ar" ? "غني" : "Rich"}
-              </Text>
-            </View>
-            <View style={styles.detailCard}>
-              <Text style={[styles.detailLabel, isRTL && styles.detailLabelRtl]}>
-                {language === "ar" ? "الموسم" : "Season"}
-              </Text>
-              <Text style={[styles.detailValue, isRTL && styles.detailValueRtl]}>
-                {language === "ar" ? "مساء" : "Evening"}
-              </Text>
-            </View>
+      <Text style={[styles.swipeHint, isRTL && styles.swipeHintRtl]}>
+        {language === "ar" ? "اسحب للأعلى" : "Swipe up"}
+      </Text>
+      <View
+        style={[
+          styles.expandedContent,
+          !isExpanded && styles.expandedContentCollapsed,
+        ]}
+        pointerEvents={isExpanded ? "auto" : "none"}
+      >
+        <Text style={[styles.description, isRTL && styles.descriptionRtl]}>
+          {description}
+        </Text>
+        <NotesBlock notes={perfume.notes} />
+        <View style={styles.detailRow}>
+          <View style={[styles.detailCard, isRTL ? styles.detailCardRtl : styles.detailCardLtr]}>
+            <Text style={[styles.detailLabel, isRTL && styles.detailLabelRtl]}>
+              {language === "ar" ? "الثبات" : "Longevity"}
+            </Text>
+            <Text style={[styles.detailValue, isRTL && styles.detailValueRtl]}>
+              {language === "ar" ? "طويل" : "Long"}
+            </Text>
+          </View>
+          <View style={[styles.detailCard, isRTL ? styles.detailCardRtl : styles.detailCardLtr]}>
+            <Text style={[styles.detailLabel, isRTL && styles.detailLabelRtl]}>
+              {language === "ar" ? "المزاج" : "Mood"}
+            </Text>
+            <Text style={[styles.detailValue, isRTL && styles.detailValueRtl]}>
+              {language === "ar" ? "غني" : "Rich"}
+            </Text>
+          </View>
+          <View style={styles.detailCard}>
+            <Text style={[styles.detailLabel, isRTL && styles.detailLabelRtl]}>
+              {language === "ar" ? "الموسم" : "Season"}
+            </Text>
+            <Text style={[styles.detailValue, isRTL && styles.detailValueRtl]}>
+              {language === "ar" ? "مساء" : "Evening"}
+            </Text>
           </View>
         </View>
-      ) : (
-        <Text style={[styles.swipeHint, isRTL && styles.swipeHintRtl]}>
-          {language === "ar" ? "اسحب للأعلى" : "Swipe up"}
-        </Text>
-      )}
+      </View>
     </Animated.View>
   );
 }
@@ -206,6 +218,11 @@ const styles = StyleSheet.create({
   },
   expandedContent: {
     marginTop: 16,
+  },
+  expandedContentCollapsed: {
+    height: 0,
+    opacity: 0,
+    overflow: "hidden",
   },
   description: {
     fontSize: 14,

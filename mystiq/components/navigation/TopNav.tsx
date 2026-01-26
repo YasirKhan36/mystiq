@@ -1,5 +1,5 @@
 import { usePathname, useRouter } from "expo-router";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useLanguage } from "../../lib/i18n/LanguageProvider";
 import { LanguageToggle } from "./LanguageToggle";
 
@@ -19,6 +19,8 @@ export function TopNav() {
   const pathname = usePathname();
   const router = useRouter();
   const { isRTL, language } = useLanguage();
+  const { width } = useWindowDimensions();
+  const isCompact = width < 720;
 
   const normalizeHref = (href: string) => {
     const normalized = href.replace("/(public)", "");
@@ -26,15 +28,27 @@ export function TopNav() {
   };
 
   return (
-    <View style={[styles.nav, isRTL && styles.navRtl]}>
+    <View
+      style={[
+        styles.nav,
+        isCompact && styles.navCompact,
+        isRTL && !isCompact && styles.navRtl,
+      ]}
+    >
       <View style={[styles.brandRow, isRTL && styles.brandRowRtl]}>
         <Image
           source={require("../../assets/images/logoWtext.png")}
-          style={[styles.logo, isRTL && styles.logoRtl]}
+          style={[styles.logo, isRTL && styles.logoRtl, isCompact && styles.logoCompact]}
           resizeMode="contain"
         />
       </View>
-      <View style={[styles.links, isRTL && styles.linksRtl]}>
+      <View
+        style={[
+          styles.links,
+          isRTL && styles.linksRtl,
+          isCompact && styles.linksCompact,
+        ]}
+      >
         {navItems.map((item) => {
           const active = pathname === normalizeHref(item.href);
           return (
@@ -69,6 +83,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingVertical: 12,
   },
+  navCompact: {
+    flexDirection: "column",
+    alignItems: "center",
+    paddingBottom: 4,
+  },
   navRtl: {
     flexDirection: "row-reverse",
   },
@@ -84,6 +103,11 @@ const styles = StyleSheet.create({
     height: 48,
     marginRight: 12,
   },
+  logoCompact: {
+    width: 160,
+    height: 44,
+    marginRight: 0,
+  },
   logoRtl: {
     marginRight: 0,
     marginLeft: 10,
@@ -91,6 +115,11 @@ const styles = StyleSheet.create({
   links: {
     flexDirection: "row",
     alignItems: "center",
+  },
+  linksCompact: {
+    flexWrap: "wrap",
+    justifyContent: "center",
+    marginTop: 6,
   },
   linksRtl: {
     flexDirection: "row-reverse",
