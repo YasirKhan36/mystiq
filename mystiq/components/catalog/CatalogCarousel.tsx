@@ -7,7 +7,7 @@ import {
   Platform,
   StyleSheet,
   useWindowDimensions,
-  View,
+  View,     
 } from "react-native";
 import { perfumes } from "../../data/perfumes";
 import { InfoSheet } from "./InfoSheet";
@@ -19,7 +19,7 @@ export function CatalogCarousel() {
   const [index, setIndex] = useState(0);
   const [isSheetExpanded, setIsSheetExpanded] = useState(false);
   const scrollX = useRef(new Animated.Value(0)).current;
-  const autoScrollTimer = useRef<NodeJS.Timeout | null>(null);
+  const autoScrollTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const goToIndex = useCallback(
     (nextIndex: number, animated = true) => {

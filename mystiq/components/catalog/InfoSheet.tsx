@@ -139,6 +139,11 @@ export function InfoSheet({ perfume, onExpandChange, totalDots, activeIndex, onD
       </View>
       <Pressable onPress={toggleSheet} style={styles.headerPress}>
         <View style={styles.handle} />
+        {!isExpanded && (
+          <Text style={styles.swipeHint}>
+            {language === "ar" ? "اسحب للأعلى" : "Swipe up"}
+          </Text>
+        )}
         <Text style={[styles.title, isRTL && styles.titleRtl]}>{title}</Text>
         <Text style={[styles.tagline, isRTL && styles.taglineRtl]}>{tagline}</Text>
       </Pressable>
@@ -245,7 +250,15 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: "#e2e8f0",
     alignSelf: "center",
-    marginBottom: 12,
+    marginBottom: 4,
+  },
+  swipeHint: {
+    fontSize: 11,
+    color: "#94a3b8",
+    textAlign: "center",
+    marginBottom: 10,
+    fontFamily: "Inter_400Regular",
+    letterSpacing: 0.5,
   },
   headerPress: {
     paddingBottom: 4,

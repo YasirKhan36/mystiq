@@ -24,12 +24,12 @@ export const perfumes: Perfume[] = [
     id: "deep-blue",
     name_en: "Deep Blue",
     name_ar: "ديب بلو",
-    tagline_en: "Citrus clarity with cool mint",
-    tagline_ar: "حمضيات مشرقة مع انتعاش النعناع",
+    tagline_en: "Dive into Mystery",
+    tagline_ar: "غُص في الغموض",
     description_en:
-      "A crisp opening of grapefruit and mint, unfolding into jasmine spice and a deep, smooth base.",
+      "A crisp burst of grapefruit and mint opens the scent, flowing into spiced jasmine and settling into a deep, velvety base.",
     description_ar:
-      "افتتاحية منعشة من الجريب فروت والنعناع، تتدرج إلى ياسمين متبّل وقاعدة عميقة وناعمة.",
+      "انفجار منعش من الجريب فروت والنعناع يفتتح العطر، يتدفق إلى ياسمين متبّل ويستقر في قاعدة عميقة ومخملية.",
     image: require("../assets/images/deep-blue.png"),
     notes: {
       top_en: ["Grapefruit", "Lemon", "Mint", "Pink Pepper"],
@@ -114,12 +114,12 @@ export const perfumes: Perfume[] = [
     id: "midnight",
     name_en: "Midnight",
     name_ar: "ميدنايت",
-    tagline_en: "Amber glow with clean woods",
-    tagline_ar: "بريق عنبري مع أخشاب نقية",
+    tagline_en: "Unleash your midnight mystique",
+    tagline_ar: "أطلق سحرك الليلي",
     description_en:
-      "A minimalist amber heart lifted by bergamot and ambroxan, grounded by soft musk.",
+      "A radiant amber heart, sharpened by bergamot and ambroxan, softened by lingering musk.",
     description_ar:
-      "قلب عنبري بسيط يتألق مع البرغموت والأمبروكسان، ويرتكز على مسك ناعم.",
+      "قلب عنبري مشع، يتألق بحدة البرغموت والأمبروكسان، ويلين بمسك يدوم طويلاً.",
     image: require("../assets/images/midnight.png"),
     notes: {
       top_en: ["Bergamot", "Ambroxan"],
