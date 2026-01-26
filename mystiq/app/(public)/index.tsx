@@ -16,6 +16,7 @@ export default function LandingPage() {
   const { language, isRTL } = useLanguage();
   const { width } = useWindowDimensions();
   const isNarrow = width < 900;
+  const isMobile = width < 600;
   const router = useRouter();
 
   return (
@@ -24,17 +25,18 @@ export default function LandingPage() {
         title="Mystiq | Premium Fragrance House"
         description="Mystiq is a premium fragrance house crafting modern scents with a lasting signature. Explore the catalog and connect with our team."
       />
-      <LinearGradient
-        colors={["#f8fafc", "#eef2f7", "#ffffff"]}
-        style={styles.gradient}
-      >
-        <View
-          style={[
-            styles.hero,
-            isNarrow && styles.heroStack,
-            isRTL && styles.heroRtl,
-          ]}
+      <View style={styles.page}>
+        <LinearGradient
+          colors={["#f8fafc", "#eef2f7", "#ffffff"]}
+          style={[styles.gradient, isMobile && styles.gradientMobile]}
         >
+          <View
+            style={[
+              styles.hero,
+              isNarrow && styles.heroStack,
+              isRTL && styles.heroRtl,
+            ]}
+          >
           <View style={[styles.copy, isNarrow && styles.copyStack]}>
             <Text style={[styles.eyebrow, isRTL && styles.eyebrowRtl]}>
               {language === "ar" ? "دار عطور فاخرة" : "Premium fragrance house"}
@@ -49,7 +51,13 @@ export default function LandingPage() {
                 ? "عطور مُنسقة بعناية تحمل عمقًا، أناقة، وأثرًا مميزًا في كل قطرة."
                 : "Curated scents with depth, elegance, and a signature trail in every drop."}
             </Text>
-            <View style={[styles.ctaRow, isRTL && styles.ctaRowRtl]}>
+            <View
+              style={[
+                styles.ctaRow,
+                isRTL && styles.ctaRowRtl,
+                isMobile && styles.ctaRowMobile,
+              ]}
+            >
               <Pressable
                 style={styles.primaryButton}
                 onPress={() => router.push("/(public)/catalog" as any)}
@@ -60,7 +68,11 @@ export default function LandingPage() {
                 </Text>
               </Pressable>
               <Pressable
-                style={[styles.secondaryButton, isRTL && styles.secondaryButtonRtl]}
+                style={[
+                  styles.secondaryButton,
+                  isRTL && styles.secondaryButtonRtl,
+                  isMobile && styles.secondaryButtonMobile,
+                ]}
                 onPress={() => router.push("/(public)/contact" as any)}
                 accessibilityRole="link"
               >
@@ -84,18 +96,29 @@ export default function LandingPage() {
             />
             <View style={styles.glow} />
           </View>
-        </View>
-      </LinearGradient>
+          </View>
+        </LinearGradient>
+      </View>
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  page: {
+    width: "100%",
+  },
   gradient: {
     borderRadius: 24,
     padding: 32,
     borderWidth: 1,
     borderColor: "#e2e8f0",
+    maxWidth: 1100,
+    width: "100%",
+    alignSelf: "center",
+  },
+  gradientMobile: {
+    borderRadius: 18,
+    padding: 20,
   },
   hero: {
     flexDirection: "row",
@@ -155,6 +178,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 18,
   },
+  ctaRowMobile: {
+    flexDirection: "column",
+    alignItems: "stretch",
+  },
   ctaRowRtl: {
     flexDirection: "row-reverse",
   },
@@ -176,10 +203,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 999,
     marginLeft: 12,
+    marginTop: 0,
   },
   secondaryButtonRtl: {
     marginLeft: 0,
     marginRight: 12,
+  },
+  secondaryButtonMobile: {
+    marginLeft: 0,
+    marginTop: 12,
   },
   secondaryButtonText: {
     color: "#0f172a",

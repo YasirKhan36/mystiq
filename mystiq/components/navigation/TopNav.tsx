@@ -20,7 +20,7 @@ export function TopNav() {
   const router = useRouter();
   const { isRTL, language } = useLanguage();
   const { width } = useWindowDimensions();
-  const isCompact = width < 720;
+  const isCompact = width < 900;
 
   const normalizeHref = (href: string) => {
     const normalized = href.replace("/(public)", "");
@@ -82,6 +82,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingVertical: 12,
+    paddingHorizontal: 8,
   },
   navCompact: {
     flexDirection: "column",

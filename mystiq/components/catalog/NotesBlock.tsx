@@ -31,12 +31,10 @@ export function NotesBlock({ notes }: NotesBlockProps) {
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.title, isRTL && styles.titleRtl]}>
-        {labels.title} | {sectionLabels[language === "ar" ? "en" : "ar"].title}
-      </Text>
+      <Text style={[styles.title, isRTL && styles.titleRtl]}>{labels.title}</Text>
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, isRTL && styles.sectionTitleRtl]}>
-          {labels.top} | {sectionLabels[language === "ar" ? "en" : "ar"].top}
+          {labels.top}
         </Text>
         <Text style={[styles.sectionBody, isRTL && styles.sectionBodyRtl]}>
           {top.join(" • ")}
@@ -44,7 +42,7 @@ export function NotesBlock({ notes }: NotesBlockProps) {
       </View>
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, isRTL && styles.sectionTitleRtl]}>
-          {labels.heart} | {sectionLabels[language === "ar" ? "en" : "ar"].heart}
+          {labels.heart}
         </Text>
         <Text style={[styles.sectionBody, isRTL && styles.sectionBodyRtl]}>
           {heart.join(" • ")}
@@ -52,7 +50,7 @@ export function NotesBlock({ notes }: NotesBlockProps) {
       </View>
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, isRTL && styles.sectionTitleRtl]}>
-          {labels.base} | {sectionLabels[language === "ar" ? "en" : "ar"].base}
+          {labels.base}
         </Text>
         <Text style={[styles.sectionBody, isRTL && styles.sectionBodyRtl]}>
           {base.join(" • ")}

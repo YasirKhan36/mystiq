@@ -55,6 +55,6 @@ const styles = StyleSheet.create({
     paddingTop: 32,
   },
   pageContentCatalog: {
-    paddingTop: 16,
+    paddingTop: 0,
   },
 });
