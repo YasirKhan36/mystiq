@@ -52,7 +52,7 @@ export function EmailCapture() {
   };
 
   return (
-    <View style={[styles.container, isRTL && styles.containerRtl]}>
+    <View style={[styles.container, isMobile && styles.containerMobile, isRTL && styles.containerRtl]}>
       <View style={[styles.headerRow, isMobile && styles.headerRowMobile]}>
         <View style={[styles.iconBadge, isMobile && styles.iconBadgeMobile]}>
           <Text style={styles.iconText}>✉</Text>
@@ -125,6 +125,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.06,
     shadowRadius: 12,
     elevation: 4,
+  },
+  containerMobile: {
+    padding: 16,
+    borderRadius: 16,
   },
   containerRtl: {
     alignItems: "flex-end",
@@ -214,8 +218,8 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: "#e2e8f0",
-    marginBottom: 10,
-    paddingVertical: 14,
+    marginBottom: 8,
+    paddingVertical: 12,
   },
   button: {
     backgroundColor: "#0f172a",
@@ -231,7 +235,7 @@ const styles = StyleSheet.create({
   buttonMobile: {
     width: "100%",
     alignItems: "center",
-    paddingVertical: 14,
+    paddingVertical: 12,
   },
   buttonPressed: {
     transform: [{ scale: 0.98 }],

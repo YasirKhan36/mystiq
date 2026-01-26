@@ -137,10 +137,13 @@ const styles = StyleSheet.create({
     maxWidth: 1100,
     width: "100%",
     alignSelf: "center",
+    overflow: "hidden",
   },
   gradientMobile: {
     borderRadius: 18,
-    padding: 20,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 20,
   },
   hero: {
     flexDirection: "row",
@@ -181,20 +184,20 @@ const styles = StyleSheet.create({
     fontFamily: "NotoKufiArabic_600SemiBold",
   },
   title: {
-    fontSize: 38,
+    fontSize: 32,
     color: "#0f172a",
     fontFamily: "Inter_700Bold",
-    marginBottom: 12,
+    marginBottom: 10,
   },
   titleRtl: {
     fontFamily: "NotoKufiArabic_700Bold",
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 15,
     color: "#475569",
-    lineHeight: 26,
+    lineHeight: 22,
     fontFamily: "Inter_400Regular",
-    marginBottom: 18,
+    marginBottom: 14,
   },
   subtitleRtl: {
     fontFamily: "NotoKufiArabic_400Regular",
@@ -202,7 +205,7 @@ const styles = StyleSheet.create({
   ctaRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 28,
+    marginBottom: 20,
   },
   ctaRowMobile: {
     flexDirection: "column",
@@ -213,16 +216,16 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     backgroundColor: "#0f172a",
-    paddingVertical: 16,
-    paddingHorizontal: 28,
+    paddingVertical: 14,
+    paddingHorizontal: 24,
     borderRadius: 999,
     flexDirection: "row",
     alignItems: "center",
     shadowColor: "#0f172a",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.25,
-    shadowRadius: 16,
-    elevation: 8,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.2,
+    shadowRadius: 12,
+    elevation: 6,
   },
   primaryButtonPressed: {
     transform: [{ scale: 0.98 }],
@@ -258,7 +261,7 @@ const styles = StyleSheet.create({
   },
   secondaryButtonMobile: {
     marginLeft: 0,
-    marginTop: 14,
+    marginTop: 10,
   },
   secondaryButtonText: {
     color: "#0f172a",
@@ -283,7 +286,7 @@ const styles = StyleSheet.create({
   visualStack: {
     flex: 0,
     width: "100%",
-    marginBottom: 12,
+    marginBottom: 8,
     minHeight: 0,
   },
   heroImage: {
