@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { usePathname, useRouter } from "expo-router";
-import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useLanguage } from "../../lib/i18n/LanguageProvider";
 import { LanguageToggle } from "./LanguageToggle";
 
@@ -19,62 +20,64 @@ export function TopNav() {
   const pathname = usePathname();
   const router = useRouter();
   const { isRTL, language } = useLanguage();
-  const { width } = useWindowDimensions();
-  const isCompact = width < 900;
-  const midGap = Math.round(width * 0.05);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const normalizeHref = (href: string) => {
     const normalized = href.replace("/(public)", "");
     return normalized.length ? normalized : "/";
   };
 
+  const handleNav = (href: string) => {
+    setMenuOpen(false);
+    router.push(href as any);
+  };
+
   return (
-    <View
-      style={[
-        styles.nav,
-        isCompact && styles.navCompact,
-        isRTL && !isCompact && styles.navRtl,
-      ]}
-    >
-      <View style={[styles.brandRow, isRTL && styles.brandRowRtl]}>
-        <Image
-          source={require("../../assets/images/logoWtext.png")}
-          style={[styles.logo, isRTL && styles.logoRtl, isCompact && styles.logoCompact]}
-          resizeMode="contain"
-        />
+    <>
+      <View style={styles.nav}>
+        <Pressable onPress={() => setMenuOpen(true)} style={styles.hamburger}>
+          <View style={styles.hamburgerLine} />
+          <View style={styles.hamburgerLine} />
+          <View style={styles.hamburgerLine} />
+        </Pressable>
+        <View style={styles.logoContainer}>
+          <Image
+            source={require("../../assets/images/logoWtext.png")}
+            style={styles.logo}
+            resizeMode="contain"
+          />
+        </View>
+        <View style={styles.toggleContainer}>
+          <LanguageToggle />
+        </View>
       </View>
-      {!isCompact ? <View style={{ width: midGap }} /> : null}
-      <View
-        style={[
-          styles.links,
-          isRTL && styles.linksRtl,
-          isCompact && styles.linksCompact,
-        ]}
-      >
-        {navItems.map((item) => {
-          const active = pathname === normalizeHref(item.href);
-          return (
-            <Pressable
-              key={String(item.href)}
-              onPress={() => router.push(item.href as any)}
-              accessibilityRole="link"
-              style={[styles.linkButton, isRTL && styles.linkButtonRtl]}
-            >
-              <Text
-                style={[
-                  styles.linkText,
-                  active && styles.linkTextActive,
-                  isRTL && styles.linkTextRtl,
-                ]}
-              >
-                {language === "ar" ? item.label_ar : item.label_en}
-              </Text>
-            </Pressable>
-          );
-        })}
-        <LanguageToggle />
-      </View>
-    </View>
+      <Modal visible={menuOpen} animationType="fade" transparent>
+        <Pressable style={styles.overlay} onPress={() => setMenuOpen(false)}>
+          <View style={[styles.menu, isRTL && styles.menuRtl]}>
+            {navItems.map((item) => {
+              const active = pathname === normalizeHref(item.href);
+              return (
+                <Pressable
+                  key={String(item.href)}
+                  onPress={() => handleNav(item.href)}
+                  style={styles.menuItem}
+                >
+                  <Text
+                    style={[
+                      styles.menuText,
+                      active && styles.menuTextActive,
+                      isRTL && styles.menuTextRtl,
+                    ]}
+                  >
+                    {language === "ar" ? item.label_ar : item.label_en}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </Pressable>
+      </Modal>
+    </>
   );
 }
 
@@ -82,70 +85,73 @@ const styles = StyleSheet.create({
   nav: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-start",
+    justifyContent: "space-between",
     paddingVertical: 12,
-    paddingHorizontal: 8,
+    paddingHorizontal: 16,
   },
-  navCompact: {
-    flexDirection: "column",
+  hamburger: {
+    width: 44,
+    height: 44,
     alignItems: "center",
-    paddingBottom: 4,
+    justifyContent: "center",
   },
-  navRtl: {
-    flexDirection: "row-reverse",
+  hamburgerLine: {
+    width: 22,
+    height: 2,
+    backgroundColor: "#0f172a",
+    marginVertical: 2,
+    borderRadius: 1,
   },
-  brandRow: {
-    flexDirection: "row",
+  logoContainer: {
+    position: "absolute",
+    left: 0,
+    right: 0,
     alignItems: "center",
-  },
-  brandRowRtl: {
-    flexDirection: "row-reverse",
+    pointerEvents: "none",
   },
   logo: {
-    width: 180,
-    height: 48,
-    marginRight: 12,
+    width: 140,
+    height: 40,
   },
-  logoCompact: {
-    width: 160,
-    height: 44,
-    marginRight: 0,
+  toggleContainer: {
+    minWidth: 44,
+    alignItems: "flex-end",
   },
-  logoRtl: {
-    marginRight: 0,
-    marginLeft: 10,
+  overlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.4)",
+    justifyContent: "flex-start",
   },
-  links: {
-    flexDirection: "row",
-    alignItems: "center",
+  menu: {
+    backgroundColor: "#fff",
+    paddingTop: 80,
+    paddingBottom: 32,
+    paddingHorizontal: 24,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 8,
   },
-  linksCompact: {
-    flexWrap: "wrap",
-    justifyContent: "center",
-    marginTop: 6,
+  menuRtl: {
+    alignItems: "flex-end",
   },
-  linksRtl: {
-    flexDirection: "row-reverse",
+  menuItem: {
+    paddingVertical: 16,
   },
-  linkButton: {
-    paddingVertical: 6,
-    paddingHorizontal: 8,
-    marginLeft: 8,
-  },
-  linkButtonRtl: {
-    marginLeft: 0,
-    marginRight: 8,
-  },
-  linkText: {
-    fontSize: 14,
+  menuText: {
+    fontSize: 20,
     color: "#0f172a",
-    fontFamily: "Inter_400Regular",
+    fontFamily: "Inter_500Medium",
   },
-  linkTextRtl: {
-    fontFamily: "NotoKufiArabic_400Regular",
-  },
-  linkTextActive: {
+  menuTextActive: {
     color: "#0f172a",
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "Inter_700Bold",
+  },
+  menuTextRtl: {
+    fontFamily: "NotoKufiArabic_500Medium",
+    textAlign: "right",
   },
 });

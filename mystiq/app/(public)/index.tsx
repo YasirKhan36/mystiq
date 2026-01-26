@@ -34,10 +34,24 @@ export default function LandingPage() {
             style={[
               styles.hero,
               isNarrow && styles.heroStack,
-              isRTL && styles.heroRtl,
+              isRTL && !isNarrow && styles.heroRtl,
             ]}
           >
-          <View style={[styles.copy, isNarrow && styles.copyStack]}>
+          {/* On narrow screens, show visual first */}
+          {isNarrow && (
+            <View style={[styles.visual, styles.visualStack]}>
+              <Image
+                source={require("../../assets/images/logoWtext.png")}
+                style={[
+                  styles.heroImage,
+                  { width: 180, height: 180 },
+                ]}
+                resizeMode="contain"
+              />
+              <View style={styles.glow} />
+            </View>
+          )}
+          <View style={[styles.copy, isNarrow && styles.copyStack, isRTL && !isNarrow && styles.copyRtl]}>
             <Text style={[styles.eyebrow, isRTL && styles.eyebrowRtl]}>
               {language === "ar" ? "دار عطور فاخرة" : "Premium fragrance house"}
             </Text>
@@ -63,7 +77,7 @@ export default function LandingPage() {
                 onPress={() => router.push("/(public)/catalog" as any)}
                 accessibilityRole="link"
               >
-                <Text style={styles.primaryButtonText}>
+                <Text style={[styles.primaryButtonText, isRTL && styles.buttonTextRtl]}>
                   {language === "ar" ? "استكشف الكتالوج" : "Explore Catalog"}
                 </Text>
               </Pressable>
@@ -76,26 +90,29 @@ export default function LandingPage() {
                 onPress={() => router.push("/(public)/contact" as any)}
                 accessibilityRole="link"
               >
-                <Text style={styles.secondaryButtonText}>
+                <Text style={[styles.secondaryButtonText, isRTL && styles.buttonTextRtl]}>
                   {language === "ar" ? "تواصل معنا" : "Contact Us"}
                 </Text>
               </Pressable>
             </View>
-            <View style={styles.emailSection}>
+            <View style={[styles.emailSection, isRTL && styles.emailSectionRtl]}>
               <EmailCapture />
             </View>
           </View>
-          <View style={[styles.visual, isNarrow && styles.visualStack]}>
-            <Image
-              source={require("../../assets/images/logoWtext.png")}
-              style={[
-                styles.heroImage,
-                { width: isNarrow ? 200 : 260, height: isNarrow ? 200 : 260 },
-              ]}
-              resizeMode="contain"
-            />
-            <View style={styles.glow} />
-          </View>
+          {/* On wide screens, show visual on the side */}
+          {!isNarrow && (
+            <View style={styles.visual}>
+              <Image
+                source={require("../../assets/images/logoWtext.png")}
+                style={[
+                  styles.heroImage,
+                  { width: 260, height: 260 },
+                ]}
+                resizeMode="contain"
+              />
+              <View style={styles.glow} />
+            </View>
+          )}
           </View>
         </LinearGradient>
       </View>
@@ -128,7 +145,7 @@ const styles = StyleSheet.create({
   },
   heroStack: {
     flexDirection: "column",
-    alignItems: "flex-start",
+    alignItems: "center",
   },
   heroRtl: {
     flexDirection: "row-reverse",
@@ -139,6 +156,14 @@ const styles = StyleSheet.create({
   },
   copyStack: {
     maxWidth: "100%",
+    marginTop: 24,
+    alignItems: "center",
+  },
+  copyRtl: {
+    alignItems: "flex-end",
+  },
+  copyStackRtl: {
+    alignItems: "center",
   },
   eyebrow: {
     textTransform: "uppercase",
@@ -149,7 +174,6 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   eyebrowRtl: {
-    textAlign: "right",
     fontFamily: "NotoKufiArabic_600SemiBold",
   },
   title: {
@@ -159,7 +183,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   titleRtl: {
-    textAlign: "right",
     fontFamily: "NotoKufiArabic_700Bold",
   },
   subtitle: {
@@ -170,7 +193,6 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   subtitleRtl: {
-    textAlign: "right",
     fontFamily: "NotoKufiArabic_400Regular",
   },
   ctaRow: {
@@ -221,6 +243,12 @@ const styles = StyleSheet.create({
   emailSection: {
     maxWidth: 460,
   },
+  emailSectionRtl: {
+    alignSelf: "flex-end",
+  },
+  buttonTextRtl: {
+    fontFamily: "NotoKufiArabic_600SemiBold",
+  },
   visual: {
     flex: 1,
     alignItems: "center",
@@ -229,7 +257,7 @@ const styles = StyleSheet.create({
   },
   visualStack: {
     width: "100%",
-    marginTop: 24,
+    marginBottom: 16,
   },
   heroImage: {
     zIndex: 2,
