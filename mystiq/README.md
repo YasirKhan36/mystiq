@@ -108,7 +108,7 @@ This software is proprietary. The source code is provided for **transparency and
   <tr>
     <td align="center">
       <strong>Muhammad Yasir Khan</strong><br>
-      <a href="mailto:perfume.mystiq@gmail.com">perfume.mystiq@gmail.com</a>
+      <a href="mailto:myasir.khan1@outlook.com">myasir.khan1@outlook.com</a>
     </td>
   </tr>
 </table>
