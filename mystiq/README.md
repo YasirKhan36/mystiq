@@ -4,7 +4,7 @@
 
 **Premium Fragrance House — Official Web Application**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/yasirkhan/mystiq)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/YasirKhan36/mystiq)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Expo](https://img.shields.io/badge/Expo-SDK%2054-000020.svg?logo=expo&logoColor=white)](https://expo.dev/)
 [![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28.svg?logo=firebase&logoColor=black)](https://firebase.google.com/)
